@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recognized Original Exam",
+  "type": "object",
+  "required": [
+    "title",
+    "subject",
+    "grade",
+    "time_limit",
+    "total_score",
+    "sections"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": ["string", "null"]
+    },
+    "subject": {
+      "type": ["string", "null"]
+    },
+    "grade": {
+      "type": ["string", "null"]
+    },
+    "time_limit": {
+      "type": ["string", "null"]
+    },
+    "total_score": {
+      "type": ["number", "null"]
+    },
+    "source_type": {
+      "type": ["string", "null"],
+      "description": "image, scanned_pdf, searchable_pdf, word, markdown, text, or unknown"
+    },
+    "recognition_summary": {
+      "type": ["string", "null"]
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "question_type",
+          "questions"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "question_type": {
+            "type": "string",
+            "description": "single_choice, multiple_choice, fill_blank, short_answer, essay, calculation, reading, mixed, or unknown"
+          },
+          "score_per_question": {
+            "type": ["number", "null"]
+          },
+          "section_score": {
+            "type": ["number", "null"]
+          },
+          "instructions": {
+            "type": ["string", "null"]
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "number",
+                "stem",
+                "score",
+                "knowledge_points",
+                "difficulty"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "number": {
+                  "type": "string"
+                },
+                "stem": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": ["array", "null"],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "answer": {
+                  "type": ["string", "array", "null"],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "explanation": {
+                  "type": ["string", "null"]
+                },
+                "score": {
+                  "type": ["number", "null"]
+                },
+                "knowledge_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "difficulty": {
+                  "type": "string",
+                  "enum": ["easy", "medium", "hard", "unknown"]
+                },
+                "source_features": {
+                  "type": ["string", "null"],
+                  "description": "Question style, pattern, or constraints extracted from the source question."
+                },
+                "recognition_notes": {
+                  "type": ["string", "null"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "global_recognition_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "generate-similar-exam-skill",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node scripts/render_markdown_it.mjs",
+    "export-pdf": "python scripts/export_exam_pdf.py"
+  },
+  "dependencies": {
+    "markdown-it": "^14.1.0"
+  }
+}

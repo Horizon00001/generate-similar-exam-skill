@@ -1,0 +1,13 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+output/
+dist/
+*.pdf
+*.html
+recognized_original.json
+blueprint.md
+new_exam.md
+new_exam_answer_key.md
